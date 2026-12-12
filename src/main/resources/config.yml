@@ -1,0 +1,284 @@
+# AIGods configuration. After editing, run /gods reload in game or restart the server.
+
+enabled: true
+
+# ---- The AI brain -------------------------------------------------------
+brain:
+  # "anthropic" = Claude through the Anthropic API (uses your API credits).
+  # "openai-compatible" = a local model through Ollama, LM Studio or llama.cpp.
+  provider: anthropic
+
+  anthropic:
+    # Create a key at platform.claude.com, then paste it here. Keep this file private.
+    api-key: "PASTE-YOUR-KEY-HERE"
+    # claude-haiku-5-5 is cheap and fast. claude-sonnet-5-5 is smarter and costs more.
+    model: claude-haiku-5-5
+
+  openai-compatible:
+    # Ollama's default is http://localhost:11434/v1 on the machine running it.
+    # The Apex server must be able to reach this address (for example through a tunnel).
+    base-url: "http://localhost:11434/v1"
+    api-key: ""
+    model: "qwen"
+
+  max-reply-tokens: 500
+  timeout-seconds: 40
+
+# ---- Limits (these protect the game and your credits) --------------------
+limits:
+  # Most god replies allowed per real-world day, across all players.
+  daily-replies: 600
+  # Seconds a player must wait between prayers or chat messages a god answers.
+  prayer-cooldown-seconds: 20
+  # Minutes before the same god can give the same player another gift.
+  gift-cooldown-minutes: 20
+  max-gift-amount: 8
+  # true = gods may give enchanted or custom-named items as rare rewards.
+  enchanted-gifts: true
+  max-enchantments: 3
+  # Gifts must be earned. A player needs at least this much favor with a god to receive one.
+  min-favor-for-gift: 10
+  min-favor-for-enchanted-gift: 25
+  # Favor a gift costs the player.
+  gift-favor-cost: 5
+  # Most favor one god can grant one player in an hour, however much they pray.
+  max-favor-per-hour: 10
+  # Most times one player can be punished in an hour, whoever asks for it.
+  max-punishments-per-hour: 6
+  # A player who has just respawned cannot be punished for this long.
+  respawn-protection-seconds: 60
+  # Most favor a god can grant in one go (quests, offerings, deeds).
+  max-favor-gain: 3
+  # Seconds before the same player can be punished again (lightning, mobs, fire).
+  punish-cooldown-seconds: 90
+  max-mobs: 10
+  # Banishment: a god may throw a player into the sky or fling them far away.
+  banish-enabled: true
+  # How many blocks up "sky" throws a player. 18 hurts badly but is survivable at full health. 25 or more kills.
+  banish-sky-height: 18
+  # About how many blocks away "wilds" sends a player.
+  banish-distance: 400
+  max-effect-seconds: 120
+  # true = lightning really hurts. false = it is only for show.
+  lightning-damages: true
+  punishments-enabled: true
+
+# ---- Summoning ----------------------------------------------------------------
+# A player summons a god by saying "summon" and the god's name in chat,
+# for example "I summon you, Dianite".
+summoning:
+  enabled: true
+  # Favor a player needs with a god before he will come. 0 = anyone can summon.
+  min-favor: 0
+  # Minutes before the same god can be summoned again.
+  cooldown-minutes: 10
+  # true = the sky turns to thunder when a god arrives.
+  storm: true
+  # Experimental: the god appears as a figure wearing a skin. Set each god's
+  # skin-player (a Minecraft Java username whose skin to wear) further down first.
+  physical-form: false
+  form-seconds: 60
+  # The figure turns to face whoever summoned it and drifts after them.
+  follow: true
+
+# ---- Switching gods ---------------------------------------------------------
+switching:
+  # Favor a player starts with when pledging to a new god.
+  welcome-favor: 5
+  # The welcome favor is only given once in this many hours, so flip-flopping earns nothing.
+  welcome-cooldown-hours: 24
+  # Favor lost with the god a player abandons. That god is also told and may punish them.
+  betrayal-favor-loss: 25
+
+# Items a god may never give, whatever a player says.
+blocked-items:
+  - bedrock
+  - barrier
+  - command_block
+  - chain_command_block
+  - repeating_command_block
+  - command_block_minecart
+  - structure_block
+  - structure_void
+  - jigsaw
+  - debug_stick
+  - light
+  - end_portal_frame
+  - spawner
+  - trial_spawner
+  - vault
+  - elytra
+  - netherite_block
+  - nether_star
+  - dragon_egg
+  - enchanted_golden_apple
+  - totem_of_undying
+
+# Mobs a god may summon near a player.
+allowed-mobs:
+  - zombie
+  - skeleton
+  - spider
+  - creeper
+  - blaze
+  - magma_cube
+  - wither_skeleton
+  - piglin_brute
+  - silverfish
+  - phantom
+  - wolf
+  - cat
+  - chicken
+  - cow
+  - sheep
+  - bee
+
+# Potion effects a god may apply.
+allowed-effects:
+  - speed
+  - slowness
+  - haste
+  - mining_fatigue
+  - strength
+  - weakness
+  - jump_boost
+  - regeneration
+  - resistance
+  - fire_resistance
+  - water_breathing
+  - night_vision
+  - blindness
+  - hunger
+  - poison
+  - glowing
+  - levitation
+  - slow_falling
+  - saturation
+  - nausea
+  - darkness
+
+# ---- When the gods speak on their own ------------------------------------
+events:
+  # Chance (0.0 to 1.0) that a god reacts to each kind of event.
+  death-chance: 0.6
+  join-chance: 0.3
+  boss-kill-chance: 1.0
+  # Chance that a god overhears a chat message that does not name any god, and
+  # how long they then stop eavesdropping. 0 = gods only hear their own name.
+  overhear-chance: 0.1
+  overhear-cooldown-seconds: 60
+  # Every this many minutes, a god may act on a whim if players are online. 0 = never.
+  whim-minutes: 25
+  whim-chance: 0.5
+
+# ---- Secret tasks ---------------------------------------------------------
+# At random times a random god whispers a secret task to a random player:
+# to do good or evil to another random player. Only that player sees it.
+secret-tasks:
+  enabled: true
+  # A task is handed out after a random wait between these two values.
+  min-minutes: 10
+  max-minutes: 40
+  # Chance (0.0 to 1.0) that a task is a good deed instead of an evil one.
+  good-chance: 0.5
+  # Fewest players online before tasks are handed out.
+  min-players: 1
+
+# ---- Champions ------------------------------------------------------------
+# Each god's follower with the most favor becomes his Champion: a star by their
+# name and a small lasting effect (gods.<name>.champion-effect).
+champions:
+  enabled: true
+  # Favor needed before anyone can be Champion.
+  min-favor: 20
+
+# ---- Shrines --------------------------------------------------------------
+# A shrine is a god's block with a flame on top (torch, lantern, candle,
+# campfire or fire). Praying within reach of one pleases the god.
+# The block is set per god below (gods.<name>.shrine-block).
+shrines:
+  enabled: true
+  radius: 4
+  # Favor earned for praying at a shrine, at most once every bonus-minutes.
+  favor-bonus: 1
+  bonus-minutes: 30
+
+# ---- God wars -------------------------------------------------------------
+# At random times the gods go to war. For a few minutes followers score points
+# for their god: 1 per hostile mob slain, more for slaying a rival's follower.
+wars:
+  enabled: true
+  min-minutes: 60
+  max-minutes: 180
+  length-minutes: 10
+  # Followers each god needs online before a war can start by itself.
+  min-followers-each: 1
+  # Points for slaying a rival god's follower. 0 = player kills do not count.
+  player-kill-points: 5
+  # Mobs from spawners, spawn eggs and commands do not score unless this is true.
+  count-spawner-mobs: false
+  win-favor: 5
+  lose-favor: 2
+
+# ---- Lasting curses and blessings ----------------------------------------
+marks:
+  # A curse lasts until the god lifts it, or at most this long.
+  curse-max-minutes: 60
+  curse-effects:
+    - glowing
+    - slowness
+  bless-max-minutes: 30
+  bless-effects:
+    - speed
+    - haste
+
+# ---- The third god --------------------------------------------------------
+# Ianite sleeps until an operator runs /gods awaken ianite.
+ianite:
+  awake: false
+  # Her own power: returning stolen items. The plugin notes who loots another
+  # player's death pile and who takes items from a container someone else placed.
+  track-thefts: true
+  theft-memory-hours: 48
+  # How often one player can have items returned. Every return is announced to all.
+  restore-cooldown-minutes: 60
+
+# ---- The gods -------------------------------------------------------------
+# Lore every god knows. Write your server's story here and they will follow it.
+lore: >
+  This is a small survival world shared by a group of friends. Two brother gods
+  watch over it and compete for followers. Players may pledge to one of them.
+
+gods:
+  mianite:
+    name: Mianite
+    color: aqua
+    # Shrine block and Champion's lasting effect.
+    shrine-block: gold_block
+    champion-effect: haste
+    # How he arrives when summoned: light, fire or storm.
+    arrival: light
+    # Physical form skin. Either a Minecraft Java username whose skin to wear...
+    skin-player: ""
+    # ...or a custom skin from mineskin.org (paste its Texture Value and Texture Signature).
+    skin-texture-value: ""
+    skin-texture-signature: ""
+    persona: >
+      Mianite is the god of order, light and the overworld. He is calm, proud and
+      formal, and speaks like an ancient king. He rewards loyalty, honesty, hard work
+      and building. He dislikes chaos, theft and needless killing. He is patient but
+      does punish betrayal. He considers his brother Dianite a reckless troublemaker.
+  dianite:
+    name: Dianite
+    color: red
+    shrine-block: netherrack
+    champion-effect: fire_resistance
+    arrival: fire
+    skin-player: ""
+    skin-texture-value: ""
+    skin-texture-signature: ""
+    persona: >
+      Dianite is the god of chaos, fire and the Nether. He is sly, playful and
+      menacing, and speaks with dark humor. He rewards boldness, mischief, combat and
+      sacrifice, and he loves to tempt players with risky bargains. He punishes
+      cowardice and boredom. He considers his brother Mianite a pompous bore.
