@@ -10,7 +10,7 @@ It picks from a fixed list of powers and the plugin checks every value.
 
 - **Server:** Paper 26.3 (built against Paper API 26.3 build 273), Java 25
 - **Works with Bedrock players** through Geyser and Floodgate, including the god figures
-- **Current version:** 0.14.1. Download: [`downloads/AIGods-0.14.1.jar`](downloads/AIGods-0.14.1.jar)
+- **Current version:** 0.14.1. Download: [`downloads/AIGods-0.14.1.jar`](downloads/AIGods-0.14.1.jar) (or the same file [zipped](downloads/AIGods-0.14.1-plugin.zip))
 
 ## What players can do
 
