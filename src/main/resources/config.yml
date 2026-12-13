@@ -24,6 +24,26 @@ brain:
   max-reply-tokens: 500
   timeout-seconds: 40
 
+# ---- How wild the gods are -------------------------------------------------
+behavior:
+  # tame     = polite, punish rarely.
+  # normal   = in character, punish when deserved.
+  # unhinged = volatile, savage, hilarious, and quick to smite for no good reason.
+  # Change it in game with /gods mood <tame|normal|unhinged>.
+  intensity: unhinged
+  # While unhinged, punishments are allowed at least this often, even if the
+  # limits below are stricter.
+  unhinged-punish-cooldown-seconds: 20
+  unhinged-punishments-per-hour: 30
+
+# ---- Fits of wrath -----------------------------------------------------------
+# At random times a random god smites a random player for a petty reason.
+# Never happens while the gods are tame.
+wrath:
+  enabled: true
+  min-minutes: 6
+  max-minutes: 20
+
 # ---- Limits (these protect the game and your credits) --------------------
 limits:
   # Most god replies allowed per real-world day, across all players.

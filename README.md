@@ -10,7 +10,7 @@ It picks from a fixed list of powers and the plugin checks every value.
 
 - **Server:** Paper 26.3 (built against Paper API 26.3 build 273), Java 25
 - **Works with Bedrock players** through Geyser and Floodgate, including the god figures
-- **Current version:** 0.14.4. Download: [`downloads/AIGods-0.14.4.jar`](downloads/AIGods-0.14.4.jar) (or the same file [zipped](downloads/AIGods-0.14.4-plugin.zip))
+- **Current version:** 0.15.0. Download: [`downloads/AIGods-0.15.0.jar`](downloads/AIGods-0.15.0.jar) (or the same file [zipped](downloads/AIGods-0.15.0-plugin.zip))
 
 ## What players can do
 
@@ -43,6 +43,8 @@ Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block fo
   lasting effect.
 - **God wars.** Every hour or three the gods go to war for 10 minutes. Followers score by slaying
   hostile mobs and rival followers. Winners gain favor, losers lose some.
+- **Fits of wrath.** While unhinged (the default), a god smites a random player every 6 to 20
+  minutes for a petty reason, and the gods roast everyone in chat.
 - **Reactions** to deaths, joins, boss kills, overheard chat, and the odd whim.
 - **Ianite** alone can return stolen items. The plugin notes who loots another player's death pile and
   who takes items from a container someone else placed, and she can take them back.
@@ -51,7 +53,7 @@ Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block fo
 ## Install
 
 1. Back up your server.
-2. Put `AIGods-0.14.4.jar` in the server's `plugins` folder and restart.
+2. Put `AIGods-0.15.0.jar` in the server's `plugins` folder and restart.
 3. Open `plugins/AIGods/config.yml` and paste an API key into `brain.anthropic.api-key`.
    Create one at [platform.claude.com](https://platform.claude.com). Keep this file private and never
    post the key anywhere.
@@ -83,6 +85,8 @@ All of these need the `aigods.admin` permission, which operators have by default
 | `/gods favor <god> <amount> [player]` | Set favor directly |
 | `/gods test <god> <message>` | Make a god obey a request, for testing |
 | `/gods task [player] [good\|evil]` | Hand out a secret task now |
+| `/gods mood <tame\|normal\|unhinged>` | How wild the gods are. Unhinged is the default |
+| `/gods wrath [player]` | A random god smites someone now, for a reason of his own |
 | `/gods smite <lightning\|sky\|wilds\|mobs> [player]` | Smite instantly, no AI, no cooldown |
 | `/gods curse\|uncurse\|bless <god> [player]` | Apply or lift a lasting mark |
 | `/gods war`, `/gods war end`, `/gods war stop` | Start a god war, finish it with a result, or cancel it |

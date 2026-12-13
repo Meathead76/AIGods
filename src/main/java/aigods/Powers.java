@@ -74,7 +74,10 @@ final class Powers {
         addAll(allowedEffects, c.getStringList("allowed-effects"));
         giftCooldownMinutes = c.getInt("limits.gift-cooldown-minutes", 20);
         maxGift = c.getInt("limits.max-gift-amount", 8);
-        punishCooldownSeconds = c.getInt("limits.punish-cooldown-seconds", 90);
+        // When the gods are unhinged they smite far more freely, whatever the calmer settings say.
+        boolean unhinged = plugin.intensity().equals("unhinged");
+        punishCooldownSeconds = unhinged ? Math.min(c.getInt("limits.punish-cooldown-seconds", 90),
+                c.getInt("behavior.unhinged-punish-cooldown-seconds", 20)) : c.getInt("limits.punish-cooldown-seconds", 90);
         maxMobs = c.getInt("limits.max-mobs", 10);
         banish = c.getBoolean("limits.banish-enabled", true);
         banishSkyHeight = c.getInt("limits.banish-sky-height", 18);
@@ -89,8 +92,10 @@ final class Powers {
         giftFavorCost = c.getInt("limits.gift-favor-cost", 5);
         maxFavorGain = c.getInt("limits.max-favor-gain", 3);
         maxFavorPerHour = c.getInt("limits.max-favor-per-hour", 10);
-        maxPunishPerHour = c.getInt("limits.max-punishments-per-hour", 6);
-        respawnProtectionSeconds = c.getInt("limits.respawn-protection-seconds", 60);
+        maxPunishPerHour = unhinged ? Math.max(c.getInt("limits.max-punishments-per-hour", 6),
+                c.getInt("behavior.unhinged-punishments-per-hour", 30)) : c.getInt("limits.max-punishments-per-hour", 6);
+        respawnProtectionSeconds = unhinged ? Math.min(c.getInt("limits.respawn-protection-seconds", 60), 20)
+                : c.getInt("limits.respawn-protection-seconds", 60);
         restoreCooldownMinutes = c.getInt("ianite.restore-cooldown-minutes", 60);
     }
 
