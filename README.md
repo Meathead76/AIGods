@@ -10,7 +10,7 @@ It picks from a fixed list of powers and the plugin checks every value.
 
 - **Server:** Paper 26.3 (built against Paper API 26.3 build 273), Java 25
 - **Works with Bedrock players** through Geyser and Floodgate, including the god figures
-- **Current version:** 0.15.1. Download: [`downloads/AIGods-0.15.1.jar`](downloads/AIGods-0.15.1.jar) (or the same file [zipped](downloads/AIGods-0.15.1-plugin.zip))
+- **Current version:** 0.16.0. Download: [`downloads/AIGods-0.16.0.jar`](downloads/AIGods-0.16.0.jar) (or the same file [zipped](downloads/AIGods-0.16.0-plugin.zip))
 
 ## What players can do
 
@@ -26,6 +26,7 @@ Everything works from ordinary chat. A god hears any message that contains his n
 | Summon a god | Say "summon Dianite". He arrives with a show, and optionally as a figure wearing his skin |
 | Build a shrine | His block with a flame on top (torch, lantern, candle, campfire or fire), then pray beside it |
 | See your standing | `/gods` for your favor, `/gods top` for the leaderboard, `/gods shrine` to check a shrine |
+| Claim an earned reward | With 25 favor or more, `/gods claim` (or say "Dianite, I claim my reward") gives one enchanted item, guaranteed. Costs 5 favor, once per gift cooldown |
 
 Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block for Ianite.
 
@@ -53,7 +54,7 @@ Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block fo
 ## Install
 
 1. Back up your server.
-2. Put `AIGods-0.15.1.jar` in the server's `plugins` folder and restart.
+2. Put `AIGods-0.16.0.jar` in the server's `plugins` folder and restart.
 3. Open `plugins/AIGods/config.yml` and paste an API key into `brain.anthropic.api-key`.
    Create one at [platform.claude.com](https://platform.claude.com). Keep this file private and never
    post the key anywhere.

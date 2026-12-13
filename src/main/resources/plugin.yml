@@ -1,5 +1,5 @@
 name: AIGods
-version: 0.15.1
+version: 0.16.0
 main: aigods.GodsPlugin
 api-version: "26.3"
 description: AI-controlled gods, Mianite and Dianite (and later Ianite), who watch over the server.
@@ -12,7 +12,7 @@ commands:
     usage: /pledge <god>
   gods:
     description: Show your standing with the gods. Admins can reload, toggle or test.
-    usage: /gods [top|shrine|war [stop|end]|curse <god> [player]|uncurse <god> [player]|bless <god> [player]|thefts|restore [player]|favor <god> <amount> [player]|awaken <ianite|off>|reload|on|off|reset <player>|reset all confirm|form <god>|form off|physical on|physical off|mood <tame|normal|unhinged>|wrath [player]|task [player] [good|evil]|smite <lightning|sky|wilds|mobs> [player]|test <god> <message>]
+    usage: /gods [claim [god]|top|shrine|war [stop|end]|curse <god> [player]|uncurse <god> [player]|bless <god> [player]|thefts|restore [player]|favor <god> <amount> [player]|awaken <ianite|off>|reload|on|off|reset <player>|reset all confirm|form <god>|form off|physical on|physical off|mood <tame|normal|unhinged>|wrath [player]|task [player] [good|evil]|smite <lightning|sky|wilds|mobs> [player]|test <god> <message>]
 permissions:
   aigods.admin:
     description: Reload, toggle and test the gods.

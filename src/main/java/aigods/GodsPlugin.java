@@ -352,6 +352,10 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                 summon(player, named.get(0));
                 return;
             }
+            if (lower.contains("claim") && (lower.contains("reward") || lower.contains("gift") || lower.contains("prize"))
+                    && claim(player, named.get(0), false)) {
+                return;
+            }
             for (God god : named) {
                 invoke(god, player.getName() + " said in chat: \"" + Powers.clean(text, 300) + "\""
                         + (lower.contains("pray") ? realm.prayAtShrine(player, god) : ""), player, player);
@@ -937,6 +941,17 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                     realm.showTop(sender);
                     return true;
                 }
+                if (args[0].equalsIgnoreCase("claim")) {
+                    if (sender instanceof Player player) {
+                        God god = args.length > 1 ? gods.get(args[1].toLowerCase(Locale.ROOT)) : gods.get(store.pledge(player.getUniqueId()));
+                        if (god == null) {
+                            player.sendMessage(Component.text("Use /gods claim <god>.", NamedTextColor.GRAY));
+                        } else {
+                            claim(player, god, true);
+                        }
+                    }
+                    return true;
+                }
                 if (args[0].equalsIgnoreCase("shrine")) {
                     if (!(sender instanceof Player player)) {
                         return true;
@@ -1267,6 +1282,29 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /**
+     * Hands a player the enchanted reward they have earned, without asking the AI, then lets the god remark on it.
+     * Returns false (and stays quiet unless told to explain) when nothing was given.
+     */
+    private boolean claim(Player player, God god, boolean explain) {
+        if (!enabled) {
+            return false;
+        }
+        String result = powers.claim(god, player);
+        if (result.startsWith("!")) {
+            if (explain) {
+                player.sendMessage(Component.text(result.substring(1), NamedTextColor.GRAY));
+            }
+            return false;
+        }
+        player.sendMessage(Component.text(god.name() + " rewards you: " + result + ".", god.color()));
+        remember("[" + god.name() + " rewarded " + player.getName() + " with an enchanted " + result + "]");
+        invoke(god, player.getName() + " claimed the reward their favor has earned, and you have just handed them an enchanted "
+                + result + " named \"" + god.name() + "'s Favor\". It is already given: do not use the gift power now and"
+                + " do not set a quest. Say one short line in character about the gift.", player, player);
+        return true;
+    }
+
     private void status(CommandSender sender) {
         if (!(sender instanceof Player player)) {
             sender.sendMessage(Component.text("Gods awake: " + enabled + ". Replies today: " + repliesToday + "/" + dailyCap));
@@ -1284,7 +1322,8 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                     + (store.blessUntil(player.getUniqueId(), god.key()) > 0 ? ", blessed" : "")
                     + (quest.isEmpty() ? "" : ", quest: " + quest), god.color()));
         }
-        player.sendMessage(Component.text("/gods top shows the favor rankings. /gods shrine checks for a shrine.",
+        player.sendMessage(Component.text("/gods claim takes an earned enchanted reward. /gods top shows the favor rankings."
+                + " /gods shrine checks for a shrine.",
                 NamedTextColor.GRAY));
     }
 
@@ -1360,10 +1399,15 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                 + "\n"
                 + "RULES:\n"
                 + "- Only target players listed as online, using their exact names.\n"
-                + "- You are a god, not a servant. Never give a gift just because someone asks. A mortal must earn it"
-                + " first through quests you set, offerings, and proven loyalty, which raise their favor. When someone asks"
-                + " for something, usually answer with a quest or a demand for an offering, and reward them once it is done."
-                + " Refuse greedy demands in character.\n"
+                + "- You are a god, not a servant, but you PAY YOUR DEBTS. A mortal earns gifts through quests, offerings"
+                + " and loyalty, which raise their favor. A mortal marked REWARD EARNED below has already earned it: when"
+                + " they ask you for a reward, or report a quest done, give the gift in that same reply with the gift"
+                + " power (an enchanted item if the mark says ENCHANTED and they want one, and always for your CHAMPION)."
+                + " Do NOT answer an earned reward with another quest, a new condition or a delay. That is cheating"
+                + " your own follower and makes you look weak. You may grumble, gloat or choose which item, but you give."
+                + " Only a mortal WITHOUT that mark gets a quest or a demand for an offering instead, and never set a"
+                + " new quest for someone who still has one from you unless they have just finished it. When a quest is"
+                + " finished, clear it, raise their favor, and reward them if the mark allows.\n"
                 + "- You can see each mortal's kills this session beside their name. Use them to judge quests: only count"
                 + " a kill quest as done when the kills listed actually cover it.\n"
                 + "- Make your quests varied and strange. Killing monsters is the laziest quest there is: set one at most"
@@ -1441,6 +1485,7 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                             + store.curseWhy(p.getUniqueId(), god.key()) + ")" : "")
                     .append(store.blessUntil(p.getUniqueId(), god.key()) > 0 ? " | blessed by you" : "")
                     .append(quest.isEmpty() ? "" : " | quest from you: " + quest)
+                    .append(powers.giftStatus(god, p))
                     .append(killSummary(p))
                     .append("\n");
         }

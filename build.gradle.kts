@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "aigods"
-version = "0.15.1"
+version = "0.16.0"
 
 repositories {
     mavenCentral()

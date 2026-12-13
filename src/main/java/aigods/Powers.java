@@ -316,21 +316,76 @@ final class Powers {
         }
     }
 
-    private void gift(God god, Player p, String item, int amount, JsonObject a) {
+    /** What this player may be given by this god right now, for the god's view of the world. */
+    String giftStatus(God god, Player p) {
+        int favor = store.favor(p.getUniqueId(), god.key());
+        if (favor < minFavorGift) {
+            return "";
+        }
+        long wait = giftCooldownMinutes * 60_000L - (System.currentTimeMillis() - store.lastGift(p.getUniqueId(), god.key()));
+        if (wait > 0) {
+            return " | reward: earned, but you gave one recently (next in " + (wait / 60_000L + 1) + " min)";
+        }
+        return enchantedGifts && favor >= minFavorEnchanted
+                ? " | REWARD EARNED: has enough favor for an ENCHANTED gift right now"
+                : " | REWARD EARNED: has enough favor for a plain gift right now";
+    }
+
+    private static final String[][] CLAIM_REWARDS = {
+            {"diamond_sword", "sharpness", "4", "looting", "2", "unbreaking", "3"},
+            {"diamond_pickaxe", "efficiency", "4", "fortune", "2", "unbreaking", "3"},
+            {"diamond_axe", "efficiency", "4", "sharpness", "3", "unbreaking", "3"},
+            {"bow", "power", "4", "punch", "1", "unbreaking", "3"},
+            {"diamond_chestplate", "protection", "3", "unbreaking", "3", "thorns", "1"},
+            {"diamond_helmet", "protection", "3", "respiration", "3", "unbreaking", "3"},
+            {"diamond_boots", "feather_falling", "4", "protection", "3", "unbreaking", "3"},
+            {"diamond_shovel", "efficiency", "4", "unbreaking", "3", "fortune", "2"},
+            {"trident", "loyalty", "3", "impaling", "3", "unbreaking", "3"},
+    };
+
+    /**
+     * A guaranteed enchanted reward for a player who has earned it, given by the plugin itself so it never
+     * depends on the god's mood. Returns the item given, or a message starting with "!" saying why not.
+     */
+    String claim(God god, Player p) {
+        int favor = store.favor(p.getUniqueId(), god.key());
+        if (!enchantedGifts) {
+            return "!Enchanted rewards are turned off on this server.";
+        }
+        if (favor < minFavorEnchanted) {
+            return "!" + god.name() + " does not favor you enough yet. You have " + favor + " favor and need "
+                    + minFavorEnchanted + ". Finish quests and make offerings.";
+        }
+        long wait = giftCooldownMinutes * 60_000L - (System.currentTimeMillis() - store.lastGift(p.getUniqueId(), god.key()));
+        if (wait > 0) {
+            return "!" + god.name() + " rewarded you recently. Ask again in " + (wait / 60_000L + 1) + " min.";
+        }
+        String[] pick = CLAIM_REWARDS[java.util.concurrent.ThreadLocalRandom.current().nextInt(CLAIM_REWARDS.length)];
+        JsonObject a = new JsonObject();
+        JsonObject ench = new JsonObject();
+        for (int i = 1; i + 1 < pick.length && ench.size() < Math.max(1, maxEnchantments); i += 2) {
+            ench.addProperty(pick[i], Integer.parseInt(pick[i + 1]));
+        }
+        a.add("enchantments", ench);
+        a.addProperty("name", god.name() + "'s Favor");
+        return gift(god, p, pick[0], 1, a) ? pick[0].replace('_', ' ') : "!" + god.name() + " could not reward you just now.";
+    }
+
+    private boolean gift(God god, Player p, String item, int amount, JsonObject a) {
         if (p == null || item.isEmpty() || blockedItems.contains(item)) {
-            return;
+            return false;
         }
         Material material = Material.matchMaterial(item);
         if (material == null || !material.isItem() || material.isAir()) {
-            return;
+            return false;
         }
         long now = System.currentTimeMillis();
         if (now - store.lastGift(p.getUniqueId(), god.key()) < giftCooldownMinutes * 60_000L) {
-            return;
+            return false;
         }
         int favor = store.favor(p.getUniqueId(), god.key());
         if (favor < minFavorGift) {
-            return;
+            return false;
         }
         ItemStack stack = new ItemStack(material, clamp(amount, 1, Math.min(maxGift, material.getMaxStackSize())));
         boolean special = false;
@@ -373,6 +428,7 @@ final class Powers {
         for (ItemStack left : p.getInventory().addItem(stack).values()) {
             p.getWorld().dropItemNaturally(p.getLocation(), left);
         }
+        return true;
     }
 
     private void banish(God god, Player p, String place) {
