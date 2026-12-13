@@ -10,7 +10,7 @@ It picks from a fixed list of powers and the plugin checks every value.
 
 - **Server:** Paper 26.3 (built against Paper API 26.3 build 273), Java 25
 - **Works with Bedrock players** through Geyser and Floodgate, including the god figures
-- **Current version:** 0.14.3. Download: [`downloads/AIGods-0.14.3.jar`](downloads/AIGods-0.14.3.jar) (or the same file [zipped](downloads/AIGods-0.14.3-plugin.zip))
+- **Current version:** 0.14.4. Download: [`downloads/AIGods-0.14.4.jar`](downloads/AIGods-0.14.4.jar) (or the same file [zipped](downloads/AIGods-0.14.4-plugin.zip))
 
 ## What players can do
 
@@ -36,8 +36,9 @@ Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block fo
   a few hundred blocks into the wilds, or a lasting curse (glowing and slowed until you atone).
 - **Blessings**, healing, potion effects, weather and time of day.
 - **Whispers.** A god can speak to one player privately.
-- **Secret tasks.** At random times a random god whispers a task to a random player: do good or evil
-  to another random player.
+- **Secret tasks.** At random times a god whispers a task to a random player. Mianite gives good
+  deeds, Dianite wicked dares. Most are about the world, some involve another player, and by default
+  none ask you to kill, hurt or rob a friend.
 - **Champions.** The follower with the most favor (20 or more) gets a star by their name and a small
   lasting effect.
 - **God wars.** Every hour or three the gods go to war for 10 minutes. Followers score by slaying
@@ -50,7 +51,7 @@ Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block fo
 ## Install
 
 1. Back up your server.
-2. Put `AIGods-0.14.3.jar` in the server's `plugins` folder and restart.
+2. Put `AIGods-0.14.4.jar` in the server's `plugins` folder and restart.
 3. Open `plugins/AIGods/config.yml` and paste an API key into `brain.anthropic.api-key`.
    Create one at [platform.claude.com](https://platform.claude.com). Keep this file private and never
    post the key anywhere.

@@ -87,8 +87,8 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
             + "ayful and menacing, and speaks with dark humor, taunts and mock politeness. He gives mortals teasing"
             + " nicknames and calls his own followers \"my little demons\". What he loves: boldness, mischief, comb"
             + "at, risk, fire, explosions and a good joke at someone else's cost. He is pleased by offerings of bla"
-            + "ze rods, gunpowder, bones, weapons and anything stolen. His quests are dares: fight something danger"
-            + "ous, raid the Nether, prank or ambush a rival, gamble something precious. What he hates: cowardice, "
+            + "ze rods, gunpowder, bones, weapons and hard-won trophies. His quests are dares: fight something danger"
+            + "ous, raid the Nether, prank or out-dare a rival, gamble something precious. What he hates: cowardice, "
             + "boredom, begging and anyone who plays it safe. He loves a bargain with a catch and always offers the"
             + " riskier deal. He punishes on impulse and with flair, and can be talked out of it by someone who mak"
             + "es him laugh. His flaw is jealousy. He is sure the world loves Mianite more, and it eats at him. He "
@@ -731,26 +731,74 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
             return null;
         }
         Player chosen = forced != null ? forced : online.get(random.nextInt(online.size()));
-        List<God> all = new ArrayList<>(gods.values());
-        God god = all.get(random.nextInt(all.size()));
-        boolean kind = forcedKind != null ? forcedKind : random.nextDouble() < getConfig().getDouble("secret-tasks.good-chance", 0.5);
+        // Each god keeps to his nature: one gives kind tasks, the other wicked ones.
+        List<God> able = new ArrayList<>();
+        for (God g : gods.values()) {
+            String nature = taskNature(g);
+            if (forcedKind == null || nature.equals("both") || nature.equals(forcedKind ? "good" : "evil")) {
+                able.add(g);
+            }
+        }
+        if (able.isEmpty()) {
+            return null;
+        }
+        God god = able.get(random.nextInt(able.size()));
+        String nature = taskNature(god);
+        boolean kind = nature.equals("good") || (nature.equals("both")
+                && (forcedKind != null ? forcedKind : random.nextDouble() < getConfig().getDouble("secret-tasks.good-chance", 0.5)));
         online.remove(chosen);
-        Player target = online.isEmpty() ? null : online.get(random.nextInt(online.size()));
-        String about = target == null
-                ? (kind ? "No other mortal is online, so make it a kind or noble deed in the world."
-                        : "No other mortal is online, so make it a dark, dangerous or destructive deed in the world.")
-                : (kind ? "The task must do GOOD to " + target.getName() + ": a secret gift, protection, a rescue,"
-                        + " building or leaving something for them, or the like."
-                        : "The task must do EVIL to " + target.getName() + ": an ambush, a theft, a trap, a prank,"
-                        + " sabotage, or the like.");
-        invoke(god, "SECRET TASK. Fate has chosen " + chosen.getName() + " to receive a secret task from you now. " + about
-                + " Invent one short, specific task that can be done in a few minutes and that fits your character"
-                + " (if a kind task is against your nature, give it a selfish or scheming reason). Deliver it ONLY with"
-                + " the whisper power to " + chosen.getName() + ", record it with the quest power for "
+        // Most tasks are about the world. Only some involve another player.
+        boolean social = !online.isEmpty()
+                && random.nextDouble() < getConfig().getDouble("secret-tasks.target-player-chance", 0.25);
+        Player target = social ? online.get(random.nextInt(online.size())) : null;
+        boolean harm = getConfig().getBoolean("secret-tasks.allow-harming-players", false);
+        List<String> ideas;
+        if (target == null) {
+            ideas = kind
+                    ? List.of("build something small and fine in his honor", "plant trees or crops where there are none",
+                            "light up a dark and dangerous place", "breed or rescue animals", "craft and offer something made with care",
+                            "explore and report on a place never visited", "clear a nest of monsters that threatens travelers",
+                            "repair or improve something that is broken or ugly")
+                    : List.of("slay something dangerous and bring proof", "venture into the Nether and return with a trophy",
+                            "sacrifice something precious to him", "take a reckless dare, such as a great leap or a fight without armor",
+                            "set off an explosion or a great fire somewhere wild, away from anyone's home",
+                            "gamble an item on a risky feat", "hunt at night and count the kills", "dig up something buried and guarded");
+        } else {
+            ideas = kind
+                    ? List.of("leave " + target.getName() + " a secret gift", "help " + target.getName() + " with what they are building",
+                            "guard " + target.getName() + " for a while without saying why", "bring " + target.getName() + " food or supplies",
+                            "build something useful near " + target.getName() + "'s home")
+                    : harm
+                    ? List.of("ambush " + target.getName(), "steal one thing from " + target.getName(), "set a trap for " + target.getName(),
+                            "play a cruel prank on " + target.getName())
+                    : List.of("play a harmless prank on " + target.getName(), "startle " + target.getName() + " without hurting them",
+                            "hide a strange surprise where " + target.getName() + " will find it",
+                            "borrow one small thing from " + target.getName() + " and leave something odd in its place",
+                            "challenge " + target.getName() + " to a contest or a dare");
+        }
+        String idea = ideas.get(random.nextInt(ideas.size()));
+        invoke(god, "SECRET TASK. Fate has chosen " + chosen.getName() + " to receive a secret task from you now. It must be a "
+                + (kind ? "GOOD, kind or noble" : "WICKED, reckless or mischievous") + " task, as suits your nature. Base it on this"
+                + " idea: " + idea + ". "
+                + (target == null ? "It must not involve or target any other player. "
+                        : harm ? "" : "It must not involve killing, hurting or robbing " + target.getName()
+                        + " or damaging what they built. Keep it something friends would laugh about afterward. ")
+                + "Make it short, specific to where they are and what they have, and possible in a few minutes. Deliver it ONLY"
+                + " with the whisper power to " + chosen.getName() + ", record it with the quest power for "
                 + chosen.getName() + ", and leave \"say\" empty so nobody else knows. Promise favor if it is done and"
                 + " tell them to pray to you privately with /pray when it is finished.", null, null);
-        return god.name() + " is giving " + chosen.getName() + " a " + (kind ? "good" : "evil") + " task"
-                + (target == null ? "" : " about " + target.getName()) + ".";
+        return god.name() + " is giving " + chosen.getName() + " a " + (kind ? "good" : "wicked") + " task"
+                + (target == null ? "" : " involving " + target.getName()) + ".";
+    }
+
+    /** Whether a god hands out "good" tasks, "evil" ones, or "both". */
+    private String taskNature(God god) {
+        String set = godSetting(god.key(), "tasks", switch (god.key()) {
+            case "dianite" -> "evil";
+            case "mianite", "ianite" -> "good";
+            default -> "both";
+        }).toLowerCase(Locale.ROOT);
+        return set.equals("good") || set.equals("evil") ? set : "both";
     }
 
     // ---- Commands ----------------------------------------------------------
@@ -1200,13 +1248,15 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                 + " Refuse greedy demands in character.\n"
                 + "- You can see each mortal's kills this session beside their name. Use them to judge quests: only count"
                 + " a kill quest as done when the kills listed actually cover it, and set quests you are able to check,"
-                + " such as slaying certain mobs, making an offering of certain items, or defeating a rival's follower.\n"
-                + "- Scheme through whispers. In private you may send a mortal against another: a secret quest to ambush,"
-                + " duel, rob, prank or sabotage a rival's follower, or just as secretly to protect, aid, gift or rescue"
-                + " someone. Suit it to your nature. Kills of other players appear in the kills list, so you can verify"
-                + " such a quest and reward it. Keep secrets secret: do not announce a whispered plot in public. Stir"
-                + " rivalry between the two followings, but spread the attention around so no one player is always the"
-                + " target.\n"
+                + " such as slaying certain mobs, making an offering of certain items, or winning a dare.\n"
+                + "- Whispers are for secrets: private quests, warnings, bargains and answers to private prayers. Most quests"
+                + " you set should be about the world (building, gathering, exploring, fighting monsters, offerings), not"
+                + " about other players. Only now and then involve another mortal, and never the same one twice in a row."
+                + (getConfig().getBoolean("secret-tasks.allow-harming-players", false)
+                        ? " You may send a mortal against a rival's follower when it suits you."
+                        : " Never ask a mortal to kill, hurt or rob another player or to wreck what they built. Rivalry between"
+                        + " followings should be contests, dares, pranks and showing off, the kind friends laugh about.")
+                + " Keep secrets secret: do not announce a whispered plot in public.\n"
                 + "- Favor is lost as well as won. When a mortal defies you, insults you, ignores or fails a quest you set,"
                 + " or aids your rival against you, lower their favor, and punish serious defiance.\n"
                 + "- A mortal may switch gods at any time. Welcome those who come to you with a blessing. Those who leave"

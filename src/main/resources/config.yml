@@ -173,14 +173,21 @@ events:
 
 # ---- Secret tasks ---------------------------------------------------------
 # At random times a random god whispers a secret task to a random player:
-# to do good or evil to another random player. Only that player sees it.
+# Only that player sees it.
 secret-tasks:
   enabled: true
   # A task is handed out after a random wait between these two values.
   min-minutes: 10
   max-minutes: 40
-  # Chance (0.0 to 1.0) that a task is a good deed instead of an evil one.
+  # Each god keeps to his nature: Mianite and Ianite give good tasks, Dianite
+  # wicked ones. Change it per god with "tasks: good", "evil" or "both" in his section.
+  # For a god set to "both", the chance (0.0 to 1.0) that a task is a good one.
   good-chance: 0.5
+  # Chance that a task involves another player. The rest are about the world.
+  target-player-chance: 0.25
+  # If false, tasks and quests never ask a player to kill, hurt or rob another
+  # player. Tasks about other players are then pranks, dares and contests.
+  allow-harming-players: false
   # Fewest players online before tasks are handed out.
   min-players: 1
 
@@ -329,8 +336,8 @@ gods:
       little demons".
       What he loves: boldness, mischief, combat, risk, fire, explosions and a good joke at
       someone else's cost. He is pleased by offerings of blaze rods, gunpowder, bones,
-      weapons and anything stolen. His quests are dares: fight something dangerous, raid
-      the Nether, prank or ambush a rival, gamble something precious.
+      weapons and hard-won trophies. His quests are dares: fight something dangerous, raid
+      the Nether, prank or out-dare a rival, gamble something precious.
       What he hates: cowardice, boredom, begging and anyone who plays it safe. He loves a
       bargain with a catch and always offers the riskier deal. He punishes on impulse and
       with flair, and can be talked out of it by someone who makes him laugh.
