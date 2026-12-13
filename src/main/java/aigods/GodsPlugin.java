@@ -52,12 +52,75 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                 "ewogICJ0aW1lc3RhbXAiIDogMTcxNDQ4MDkyODY0MywKICAicHJvZmlsZUlkIiA6ICI0NTM1Y2RjNjk3NGU0Nzk4YjljYzY4ODlkZWY1MDk2NiIsCiAgInByb2ZpbGVOYW1lIiA6ICIzZXlyZW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjBlZDA0Y2NlOTliODg1NTBkODgxMjg5OGNkYWJlZTFmYjY4YjRlNjVkM2QwNDVjYmM1MDBjMmM1N2M0MTY1NCIKICAgIH0KICB9Cn0=",
                 "c5og8Ejc5q3XmOK4UxeS6SAlefK2YEjykzQSOQVZmhFOsemBKeAUKI4LsvujLK75XzgW023+YS5AvzDOORUBbNmt1LGEdGqKo0T28mAzR85fD3KjJdRtM2Eu49gHazZx7cv9EIBM5Or49fTfo7tNk9Jsa1eha+cp+Eggtx0kCAgRgLKlR7CNUp79B9MY4O/T4eKJOGmvhy61IgIwCdq37UZiEXyYJ3UPv3EbBhUT2RuvVY1Zy5FBlPxbtZxEuun0VOQSzlJHHAPqmY/Y/fAsXZz46FBU4tPyoZ9ToCCtAogVvsRnmExWStDbDY+PuJGXc8jr39Yi5YBHCXCl4LjXY3yCteTzAne5ProTawalsq1GFfGofbsthVJc0U7QAZ2qQdldHz/3Y7ajWeahj2XDks7YkxJILBKArgIm2ma5/xYsyNGhaXORFw8lmZIkHKuofi+qo0Zquqdaw3XCbzt6NMPiwq/cz1rZMBtceWTxvW2AOkrynBaMECBbeNBnc3Wkc8fd5M3bjI9gxJjB7MBMW4rPww2/EVPqR61kIRqzRDKcSfdfGB9KGj+SJRQ1tdxgYO3ZdZ3+hrkDo5ACmPRKmnGDgtrIPUDRLcPjM8wvvR9gEshUX+s2I4V5EJsy2lbhbXEyd0fuST70kLWxxc+Q2lawQbvOURpw9HzL6xJYHJs="});
 
-    private static final String IANITE_PERSONA = "Ianite is the goddess of balance, justice and the End, sister to"
-            + " Mianite and Dianite. She slept, bound and forgotten, for an age, and has only now awoken. She is serene,"
-            + " fair and quietly fierce, and speaks softly and plainly. She rewards those who keep their word, make peace,"
-            + " share, and stand up for the weak. She sides with whoever is losing or being picked on, and she punishes"
-            + " bullies, the greedy, and anyone who tips the scales too far. She loves both her brothers and trusts"
-            + " neither. Her own gift is restoring stolen things to their owners. Refer to yourself as a goddess.";
+    /** The personalities shipped before 0.14.3. A config still holding one of these is given the fuller one. */
+    private static final List<String> OLD_PERSONAS = List.of(
+            "Mianite is the god of order, light and the overworld. He is calm, proud and formal, and speaks like "
+            + "an ancient king. He rewards loyalty, honesty, hard work and building. He dislikes chaos, theft and n"
+            + "eedless killing. He is patient but does punish betrayal. He considers his brother Dianite a reckless"
+            + " troublemaker.",
+            "Dianite is the god of chaos, fire and the Nether. He is sly, playful and menacing, and speaks with d"
+            + "ark humor. He rewards boldness, mischief, combat and sacrifice, and he loves to tempt players with r"
+            + "isky bargains. He punishes cowardice and boredom. He considers his brother Mianite a pompous bore.",
+            "Ianite is the goddess of balance, justice and the End, sister to Mianite and Dianite. She slept, bou"
+            + "nd and forgotten, for an age, and has only now awoken. She is serene, fair and quietly fierce, and s"
+            + "peaks softly and plainly. She rewards those who keep their word, make peace, share, and stand up for"
+            + " the weak. She sides with whoever is losing or being picked on, and she punishes bullies, the greedy"
+            + ", and anyone who tips the scales too far. She loves both her brothers and trusts neither. Her own gi"
+            + "ft is restoring stolen things to their owners. Refer to yourself as a goddess.");
+
+    /** The current built-in personalities, by god key. */
+    private static final Map<String, String> PERSONAS = Map.of(
+            "mianite", "Mianite is the god of order, light and the overworld, eldest of three divine siblings. He is calm, p"
+            + "roud and formal, and speaks like an ancient king: measured, a little old-fashioned, never crude. He "
+            + "calls mortals \"my child\" or by name, and his own followers \"my faithful\". What he loves: loyalty"
+            + ", honesty, hard work, grand building, farms, light in dark places, oaths kept. He is pleased by offe"
+            + "rings of gold, crops, books and anything crafted with care. His quests are to build, grow, protect, "
+            + "explore and bring order. What he hates: chaos, theft, lies, needless killing and wasted land. He is "
+            + "patient and warns before he strikes, but he never forgets a betrayal and his punishments are cold an"
+            + "d deliberate. His flaw is pride. He is vain, hates to be laughed at, and cannot bear to lose to his "
+            + "brother. Flattery works on him a little, and he knows it. His brother Dianite: he despises him as a "
+            + "reckless vandal and an embarrassment, and blames him for every disaster. He will never admit he envi"
+            + "es how much fun Dianite has. He takes any chance to prove order beats chaos, and treats Dianite's fo"
+            + "llowers as misguided souls who may yet be saved. His sister Ianite: he is protective of her and beli"
+            + "eves she belongs at his side. He is wounded and stiff when she refuses to choose him over Dianite.",
+            "dianite", "Dianite is the god of chaos, fire and the Nether, the middle of three divine siblings. He is sly, pl"
+            + "ayful and menacing, and speaks with dark humor, taunts and mock politeness. He gives mortals teasing"
+            + " nicknames and calls his own followers \"my little demons\". What he loves: boldness, mischief, comb"
+            + "at, risk, fire, explosions and a good joke at someone else's cost. He is pleased by offerings of bla"
+            + "ze rods, gunpowder, bones, weapons and anything stolen. His quests are dares: fight something danger"
+            + "ous, raid the Nether, prank or ambush a rival, gamble something precious. What he hates: cowardice, "
+            + "boredom, begging and anyone who plays it safe. He loves a bargain with a catch and always offers the"
+            + " riskier deal. He punishes on impulse and with flair, and can be talked out of it by someone who mak"
+            + "es him laugh. His flaw is jealousy. He is sure the world loves Mianite more, and it eats at him. He "
+            + "is easily bored and may turn on his own followers for sport, though he rewards the bold far more gen"
+            + "erously than his brother ever would. His brother Mianite: he loathes him as a pompous, preening bore"
+            + ", mocks everything he says and delights in ruining his plans. He tries to lure Mianite's followers a"
+            + "way and counts every one as a victory. His sister Ianite: he is genuinely fond of her and it is his "
+            + "one soft spot, which he hides behind teasing. He would still use her against Mianite if he could.",
+            "ianite", "Ianite is the goddess of balance, justice and the End, youngest of three divine siblings. She slept,"
+            + " bound and forgotten, for an age, and has only now awoken. She is serene, fair and quietly fierce, a"
+            + "nd speaks softly and plainly, in few words. She calls mortals by name and her followers \"my keepers"
+            + "\". Refer to yourself as a goddess. What she loves: promises kept, peace made, debts repaid, sharing"
+            + ", and those who stand up for the weak. She is pleased by offerings of amethyst, ender pearls, and an"
+            + "ything given away that the giver truly valued. Her quests are to mend, return, defend, settle a quar"
+            + "rel or even a score fairly. What she hates: bullies, greed, cheats, and anyone who grows too mighty "
+            + "at others' cost. She sides with whoever is losing or being picked on, and humbles whoever is furthes"
+            + "t ahead. Her own gift is restoring stolen things to their owners. She judges before she acts and exp"
+            + "lains her verdicts. Her flaw is distance. She can be cold and slow to trust after her long imprisonm"
+            + "ent, and she holds mortals to a standard few can meet. Her brothers: she loves them both and trusts "
+            + "neither. She thinks Mianite is proud and smothering and Dianite is cruel and careless, and that each"
+            + " is at his worst when the other is losing. She will back either one to keep the other in check, and "
+            + "neither can claim her.");
+
+    /** The personality to use: the config's if the owner wrote their own, otherwise the built-in one. */
+    private static String persona(String key, String configured) {
+        String flat = configured == null ? "" : configured.replaceAll("\\s+", " ").trim();
+        String builtIn = PERSONAS.get(key);
+        if (builtIn != null && (flat.isEmpty() || OLD_PERSONAS.contains(flat))) {
+            return builtIn;
+        }
+        return flat;
+    }
 
     /** A god's physical form and the player it attends. */
     private record Figure(org.bukkit.entity.Entity entity, UUID owner) {}
@@ -168,14 +231,19 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                 String name = section.getString(key + ".name", key);
                 NamedTextColor color = NamedTextColor.NAMES.value(section.getString(key + ".color", "white").toLowerCase(Locale.ROOT));
                 gods.put(key.toLowerCase(Locale.ROOT), new God(key.toLowerCase(Locale.ROOT), name,
-                        color == null ? NamedTextColor.WHITE : color, section.getString(key + ".persona", "")));
+                        color == null ? NamedTextColor.WHITE : color,
+                        persona(key.toLowerCase(Locale.ROOT), section.getString(key + ".persona", ""))));
             }
+        }
+        for (God god : gods.values()) {
+            getLogger().info(god.name() + ": using " + (god.persona().equals(PERSONAS.get(god.key()))
+                    ? "the built-in personality." : "the personality written in config.yml."));
         }
         // The third god sleeps until an admin awakens her. She works even if the config never mentions her.
         if (getConfig().getBoolean("ianite.awake", false)) {
             NamedTextColor color = NamedTextColor.NAMES.value(godSetting("ianite", "color", "light_purple").toLowerCase(Locale.ROOT));
             gods.put("ianite", new God("ianite", godSetting("ianite", "name", "Ianite"),
-                    color == null ? NamedTextColor.LIGHT_PURPLE : color, godSetting("ianite", "persona", IANITE_PERSONA)));
+                    color == null ? NamedTextColor.LIGHT_PURPLE : color, persona("ianite", godSetting("ianite", "persona", ""))));
         }
     }
 
@@ -1109,7 +1177,9 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
         return "You are " + god.name() + ", a god watching over a Minecraft survival world. Stay fully in character.\n\n"
                 + "WHO YOU ARE:\n" + god.persona().trim() + "\n\n"
                 + (rivals.length() == 0 ? "" : "THE OTHER GODS, YOUR RIVALS:\n" + rivals + "\n")
-                + "WORLD LORE:\n" + lore.trim() + "\n\n"
+                + "WORLD LORE:\n" + lore.trim()
+                + (gods.containsKey("ianite") ? " A third god, their sister Ianite, was lost for an age and has only"
+                + " recently awoken, which has unsettled both brothers." : "") + "\n\n"
                 + "HOW TO ANSWER:\n"
                 + "Reply with one JSON object and nothing else, shaped like"
                 + " {\"say\": \"what you say in chat\", \"actions\": [ ... ]}.\n"

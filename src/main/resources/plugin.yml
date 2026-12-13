@@ -1,5 +1,5 @@
 name: AIGods
-version: 0.14.2
+version: 0.14.3
 main: aigods.GodsPlugin
 api-version: "26.3"
 description: AI-controlled gods, Mianite and Dianite (and later Ianite), who watch over the server.
