@@ -554,7 +554,7 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
             spot.setY(standingY(spot));
             float facing = eye.getYaw() + 180f;
             String where = String.format(Locale.ROOT, "%.2f %.2f %.2f", spot.getX(), spot.getY(), spot.getZ());
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute in " + player.getWorld().getKey()
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:execute in " + player.getWorld().getKey()
                     + " run summon minecraft:mannequin " + where + " {profile:" + profile + ",Tags:[\"" + tag
                     + "\",\"aigods_form\"],NoGravity:1b,Rotation:[" + String.format(Locale.ROOT, "%.1f", facing)
                     + "f,0f],Glowing:1b,Invulnerable:1b,CustomNameVisible:1b,CustomName:{text:\""
@@ -572,7 +572,7 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
             long seconds = getConfig().getLong("summoning.form-seconds", 60);
             Bukkit.getScheduler().runTaskLater(this, () -> {
                 // Vanish in a puff of smoke. Real lightning is avoided so nothing nearby catches fire.
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute at @e[tag=" + tag
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:execute at @e[tag=" + tag
                         + "] run particle minecraft:large_smoke ~ ~1 ~ 0.4 1 0.4 0.02 120 force");
                 removeFigures(tag);
             }, seconds * 20L);
@@ -691,12 +691,12 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                     world.strikeLightningEffect(at.clone().add(offset[0], 0, offset[1]));
                 }
                 if (storm) {
-                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "weather thunder 90");
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:weather thunder 90");
                 }
                 // A brief darkness falls on everyone nearby.
                 for (Player p : world.getPlayers()) {
                     if (p.getLocation().distanceSquared(at) < 40 * 40) {
-                        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "effect give " + p.getName() + " minecraft:darkness 6 0 true");
+                        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:effect give " + p.getName() + " minecraft:darkness 6 0 true");
                     }
                 }
                 sounds = new String[] {"minecraft:entity.wither.spawn", "minecraft:entity.ender_dragon.growl",
@@ -705,7 +705,7 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
             case "light" -> {
                 world.strikeLightningEffect(at.clone().add(0, 0, 3));
                 if (storm) {
-                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "weather clear");
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:weather clear");
                 }
                 sounds = new String[] {"minecraft:block.beacon.activate", "minecraft:block.bell.use",
                         "minecraft:entity.player.levelup"};
@@ -716,7 +716,7 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                     world.strikeLightningEffect(at.clone().add(offset[0], 0, offset[1]));
                 }
                 if (storm) {
-                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "weather thunder 90");
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "minecraft:weather thunder 90");
                 }
                 sounds = new String[] {"minecraft:entity.wither.spawn"};
             }

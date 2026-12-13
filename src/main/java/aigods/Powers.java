@@ -443,7 +443,8 @@ final class Powers {
     }
 
     private void console(String command) {
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+        // "minecraft:" prefix so plugins like EssentialsX cannot take over weather, time, effect
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.startsWith("minecraft:") ? command : "minecraft:" + command);
     }
 
     /** The online player an action names, matched exactly, or null. */
