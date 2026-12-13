@@ -218,7 +218,7 @@ final class Realm {
                 p.displayName(starred);
                 p.playerListName(starred);
                 decorated.add(p.getUniqueId());
-                String perk = cfg().getString("gods." + god.key() + ".champion-effect", switch (god.key()) {
+                String perk = plugin.godSetting(god.key(), "champion-effect", switch (god.key()) {
                     case "mianite" -> "haste";
                     case "dianite" -> "fire_resistance";
                     default -> "speed";
@@ -263,7 +263,7 @@ final class Realm {
         if (!cfg().getBoolean("shrines.enabled", true)) {
             return null;
         }
-        Material material = Material.matchMaterial(cfg().getString("gods." + god.key() + ".shrine-block", switch (god.key()) {
+        Material material = Material.matchMaterial(plugin.godSetting(god.key(), "shrine-block", switch (god.key()) {
             case "mianite" -> "gold_block";
             case "dianite" -> "netherrack";
             case "ianite" -> "amethyst_block";

@@ -10,7 +10,7 @@ It picks from a fixed list of powers and the plugin checks every value.
 
 - **Server:** Paper 26.3 (built against Paper API 26.3 build 273), Java 25
 - **Works with Bedrock players** through Geyser and Floodgate, including the god figures
-- **Current version:** 0.14.1. Download: [`downloads/AIGods-0.14.1.jar`](downloads/AIGods-0.14.1.jar) (or the same file [zipped](downloads/AIGods-0.14.1-plugin.zip))
+- **Current version:** 0.14.2. Download: [`downloads/AIGods-0.14.2.jar`](downloads/AIGods-0.14.2.jar) (or the same file [zipped](downloads/AIGods-0.14.2-plugin.zip))
 
 ## What players can do
 
@@ -50,7 +50,7 @@ Shrine blocks: gold block for Mianite, netherrack for Dianite, amethyst block fo
 ## Install
 
 1. Back up your server.
-2. Put `AIGods-0.14.1.jar` in the server's `plugins` folder and restart.
+2. Put `AIGods-0.14.2.jar` in the server's `plugins` folder and restart.
 3. Open `plugins/AIGods/config.yml` and paste an API key into `brain.anthropic.api-key`.
    Create one at [platform.claude.com](https://platform.claude.com). Keep this file private and never
    post the key anywhere.
@@ -76,7 +76,7 @@ All of these need the `aigods.admin` permission, which operators have by default
 
 | Command | What it does |
 |---|---|
-| `/gods on`, `/gods off` | Wake the gods or put them to sleep (until the next restart or reload) |
+| `/gods on`, `/gods off` | Wake the gods or put them to sleep. The choice is remembered through restarts |
 | `/gods reload` | Re-read `config.yml` |
 | `/gods reset <player>`, `/gods reset all confirm` | Wipe one player's or everyone's pledge, favor and quests |
 | `/gods favor <god> <amount> [player]` | Set favor directly |
@@ -90,7 +90,6 @@ All of these need the `aigods.admin` permission, which operators have by default
 | `/gods awaken ianite`, `/gods awaken off` | Wake the third god, or send her back to sleep |
 | `/gods thefts`, `/gods restore [player]` | List recorded thefts, or return a player's items now |
 
-To start with the gods asleep, set `enabled: false` in `config.yml` and run `/gods on` when ready.
 
 ## Settings worth knowing
 
@@ -103,6 +102,7 @@ Everything lives in `plugins/AIGods/config.yml`, with a comment on each setting.
 - `secret-tasks`, `wars`, `champions`, `shrines`, `marks`: timing and rewards for each feature.
 - `events`: how often the gods react on their own, including `overhear-chance`.
 - `lore` and each god's `persona`: write your own story and personalities.
+- `ianite`: the third god's own section (name, color, arrival, shrine block, champion effect, skin, persona).
 - `gods.<name>.skin-texture-value` and `skin-texture-signature`: a custom skin for the figure, from
   [mineskin.org](https://mineskin.org).
 

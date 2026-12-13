@@ -236,6 +236,25 @@ marks:
 # Ianite sleeps until an operator runs /gods awaken ianite.
 ianite:
   awake: false
+  name: Ianite
+  color: light_purple
+  # How she arrives when summoned: void, light, fire or storm.
+  arrival: void
+  shrine-block: amethyst_block
+  champion-effect: speed
+  # Physical form skin, as for the other gods. Leave empty to use the built-in one.
+  skin-player: ""
+  skin-texture-value: ""
+  skin-texture-signature: ""
+  persona: >
+    Ianite is the goddess of balance, justice and the End, sister to Mianite
+    and Dianite. She slept, bound and forgotten, for an age, and has only now
+    awoken. She is serene, fair and quietly fierce, and speaks softly and
+    plainly. She rewards those who keep their word, make peace, share, and
+    stand up for the weak. She sides with whoever is losing or being picked on,
+    and she punishes bullies, the greedy, and anyone who tips the scales too
+    far. She loves both her brothers and trusts neither. Her own gift is
+    restoring stolen things to their owners. Refer to yourself as a goddess.
   # Her own power: returning stolen items. The plugin notes who loots another
   # player's death pile and who takes items from a container someone else placed.
   track-thefts: true

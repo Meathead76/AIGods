@@ -129,6 +129,14 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
         return justice;
     }
 
+    /** One setting of a god. Ianite's live in her own "ianite" section, the others under "gods". */
+    String godSetting(String key, String field, String fallback) {
+        if (key.equals("ianite") && getConfig().isSet("ianite." + field)) {
+            return getConfig().getString("ianite." + field, fallback);
+        }
+        return getConfig().getString("gods." + key + "." + field, fallback);
+    }
+
     Realm realm() {
         return realm;
     }
@@ -153,6 +161,10 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
         ConfigurationSection section = getConfig().getConfigurationSection("gods");
         if (section != null) {
             for (String key : section.getKeys(false)) {
+                if (key.equalsIgnoreCase("ianite")) {
+                    // She is set up below, and only once she has been awoken.
+                    continue;
+                }
                 String name = section.getString(key + ".name", key);
                 NamedTextColor color = NamedTextColor.NAMES.value(section.getString(key + ".color", "white").toLowerCase(Locale.ROOT));
                 gods.put(key.toLowerCase(Locale.ROOT), new God(key.toLowerCase(Locale.ROOT), name,
@@ -160,9 +172,10 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
             }
         }
         // The third god sleeps until an admin awakens her. She works even if the config never mentions her.
-        if (!gods.containsKey("ianite") && getConfig().getBoolean("ianite.awake", false)) {
-            gods.put("ianite", new God("ianite", "Ianite", NamedTextColor.LIGHT_PURPLE,
-                    getConfig().getString("ianite.persona", IANITE_PERSONA)));
+        if (getConfig().getBoolean("ianite.awake", false)) {
+            NamedTextColor color = NamedTextColor.NAMES.value(godSetting("ianite", "color", "light_purple").toLowerCase(Locale.ROOT));
+            gods.put("ianite", new God("ianite", godSetting("ianite", "name", "Ianite"),
+                    color == null ? NamedTextColor.LIGHT_PURPLE : color, godSetting("ianite", "persona", IANITE_PERSONA)));
         }
     }
 
@@ -356,7 +369,7 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
         lastSummon.put(god.key(), now);
 
         Location at = player.getLocation();
-        String style = getConfig().getString("gods." + god.key() + ".arrival",
+        String style = godSetting(god.key(), "arrival",
                 god.key().equals("dianite") ? "fire" : god.key().equals("mianite") ? "light"
                         : god.key().equals("ianite") ? "void" : "storm");
         arrival(at, style);
@@ -379,9 +392,9 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
      * Returns false if no skin is available for that god.
      */
     private boolean spawnForm(Player player, God god) {
-        String skin = getConfig().getString("gods." + god.key() + ".skin-player", "");
-        String value = getConfig().getString("gods." + god.key() + ".skin-texture-value", "").trim();
-        String signature = getConfig().getString("gods." + god.key() + ".skin-texture-signature", "").trim();
+        String skin = godSetting(god.key(), "skin-player", "");
+        String value = godSetting(god.key(), "skin-texture-value", "").trim();
+        String signature = godSetting(god.key(), "skin-texture-signature", "").trim();
         if (value.isEmpty() && skin.isEmpty() && BUILT_IN_SKINS.containsKey(god.key())) {
             // No skin set in the config, so use the one built in for this god.
             value = BUILT_IN_SKINS.get(god.key())[0];
@@ -847,6 +860,9 @@ public final class GodsPlugin extends JavaPlugin implements Listener {
                     }
                     case "on", "off" -> {
                         enabled = args[0].equalsIgnoreCase("on");
+                        // Remembered in the config, so it holds through restarts and reloads.
+                        getConfig().set("enabled", enabled);
+                        saveConfig();
                         sender.sendMessage(Component.text("The gods are now " + (enabled ? "awake." : "asleep.")));
                     }
                     case "form" -> {
